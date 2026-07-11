@@ -1,0 +1,23 @@
+venv/
+__pycache__/
+*.pyc
+data/
+.DS_Store
+*.egg-info/
+config.py
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tool state and generated training output
+.claude/
+lightning_logs/
+checkpoints/
+*.ckpt
+events.out.tfevents.*

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC Trading Bot</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header Controls -->
+        <header id="controls">
+            <div class="header-left">
+                <h1>BTC Trading Bot</h1>
+            </div>
+            <div class="header-center">
+                <div class="control-group">
+                    <label for="cash-input">Starting Cash: $</label>
+                    <input type="number" id="cash-input" value="100" min="1" step="1">
+                    <button id="start-btn" class="btn btn-start">Start</button>
+                    <button id="stop-btn" class="btn btn-stop" disabled>Stop</button>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="status-indicator" class="status status-stopped">STOPPED</span>
+                <span id="countdown" class="countdown">--:--</span>
+            </div>
+        </header>
+
+        <!-- Portfolio Summary Bar -->
+        <div id="portfolio-bar">
+            <div class="stat">
+                <span class="stat-label">Cash</span>
+                <span class="stat-value" id="cash-display">$100.00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Satoshis</span>
+                <span class="stat-value" id="sats-display">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">BTC Price</span>
+                <span class="stat-value" id="price-display">--</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Total Value</span>
+                <span class="stat-value" id="total-display">$100.00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">P&L</span>
+                <span class="stat-value" id="pnl-display">$0.00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Trades</span>
+                <span class="stat-value" id="trades-display">0</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content">
+            <!-- Chart Section -->
+            <div id="chart-section">
+                <div id="chart-container">
+                    <canvas id="price-chart"></canvas>
+                    <button id="reset-view-btn" class="btn-reset-view" title="Reset to live view">Live ▶</button>
+                </div>
+
+                <!-- Score Gauges (click to toggle inclusion in final score) -->
+                <div id="score-panel">
+                    <div class="score-gauge score-toggleable" id="gauge-technical" data-engine="technical">
+                        <span class="gauge-label">Technical</span>
+                        <span class="gauge-value">--</span>
+                        <span class="gauge-status">ON</span>
+                    </div>
+                    <div class="score-gauge score-toggleable" id="gauge-lstm" data-engine="lstm">
+                        <span class="gauge-label">LSTM</span>
+                        <span class="gauge-value">--</span>
+                        <span class="gauge-status">ON</span>
+                    </div>
+                    <div class="score-gauge score-toggleable" id="gauge-informer" data-engine="informer">
+                        <span class="gauge-label">Informer</span>
+                        <span class="gauge-value">--</span>
+                        <span class="gauge-status">ON</span>
+                    </div>
+                    <div class="score-gauge score-toggleable" id="gauge-neuralprophet" data-engine="neuralprophet">
+                        <span class="gauge-label">NeuralP</span>
+                        <span class="gauge-value">--</span>
+                        <span class="gauge-status">ON</span>
+                    </div>
+                    <div class="score-gauge score-toggleable" id="gauge-sentiment" data-engine="sentiment">
+                        <span class="gauge-label">Sentiment</span>
+                        <span class="gauge-value">--</span>
+                        <span class="gauge-status">ON</span>
+                    </div>
+                    <div class="score-gauge score-final" id="gauge-final">
+                        <span class="gauge-label">FINAL</span>
+                        <span class="gauge-value">--</span>
+                    </div>
+                </div>
+                <div id="toggle-error" class="toggle-error"></div>
+            </div>
+
+            <!-- Activity Log -->
+            <div id="log-section">
+                <h3>Activity Log</h3>
+                <div id="log-entries"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/chart.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
